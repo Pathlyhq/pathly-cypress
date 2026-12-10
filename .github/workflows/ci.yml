@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --no-audit --fund=false
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  plugin-in-cypress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --fund=false
+      - run: npm run build
+      - name: Demo shop on localhost:8080
+        run: python3 -m http.server 8080 --directory e2e/site &
+      - name: Real Cypress run with the plugin
+        run: npx --yes cypress@16 run --project e2e | tee e2e.log
+      - name: The summary and the audit link are printed
+        run: |
+          grep -q "ok   Demo checkout" e2e.log
+          grep -q "utm_medium=cypress" e2e.log
