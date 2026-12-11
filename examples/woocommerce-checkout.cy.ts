@@ -1,4 +1,4 @@
-import { journey } from "@pathlyhq/cypress";
+import { journey } from "@pathly/cypress";
 
 // Stops on the checkout form: no order is placed.
 const wooCheckout = journey("WooCommerce - add to cart and reach checkout", { severity: "critical" })

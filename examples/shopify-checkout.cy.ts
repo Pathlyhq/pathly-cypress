@@ -1,4 +1,4 @@
-import { journey } from "@pathlyhq/cypress";
+import { journey } from "@pathly/cypress";
 
 // Stops on the checkout page: no order is placed.
 const shopifyCheckout = journey("Shopify - add to cart and reach checkout", { severity: "critical" })

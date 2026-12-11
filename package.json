@@ -1,5 +1,5 @@
 {
-  "name": "@pathlyhq/cypress",
+  "name": "@pathly/cypress",
   "version": "0.1.0",
   "description": "Cypress plugin for checkout tests: local summary, and one call to turn a passing checkout test into a Pathly monitored journey (cart, payment, forms).",
   "license": "MIT",

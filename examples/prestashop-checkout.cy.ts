@@ -1,4 +1,4 @@
-import { journey } from "@pathlyhq/cypress";
+import { journey } from "@pathly/cypress";
 
 // PrestaShop 1.7 / 8 classic theme. Stops on the order page: no order is placed.
 const prestaCheckout = journey("PrestaShop - add to cart and reach order", { severity: "critical" })
