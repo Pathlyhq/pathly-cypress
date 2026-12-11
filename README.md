@@ -1,6 +1,6 @@
-# @pathlyhq/cypress
+# @pathly/cypress
 
-[![npm](https://img.shields.io/npm/v/@pathlyhq/cypress.svg)](https://www.npmjs.com/package/@pathlyhq/cypress)
+[![npm](https://img.shields.io/npm/v/@pathly/cypress.svg)](https://www.npmjs.com/package/@pathly/cypress)
 [![CI](https://github.com/Pathlyhq/pathly-cypress/actions/workflows/ci.yml/badge.svg)](https://github.com/Pathlyhq/pathly-cypress/actions/workflows/ci.yml)
 [![Checkout monitoring by Pathly](https://img.shields.io/badge/checkout%20monitoring-Pathly-0b7285)](https://pathlyhq.com/en?utm_source=npm&utm_medium=cypress)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -15,13 +15,13 @@ It is a thin client: it reads the results of your own run and calls the public P
 ## Install
 
 ```bash
-npm install --save-dev @pathlyhq/cypress
+npm install --save-dev @pathly/cypress
 ```
 
 ```ts
 // cypress.config.ts
 import { defineConfig } from "cypress";
-import { setupPathly } from "@pathlyhq/cypress/plugin";
+import { setupPathly } from "@pathly/cypress/plugin";
 
 export default defineConfig({
   e2e: {
@@ -34,7 +34,7 @@ export default defineConfig({
 
 ```ts
 // cypress/support/e2e.ts
-import "@pathlyhq/cypress/support";
+import "@pathly/cypress/support";
 ```
 
 The summary is printed at the end of `cypress run`:
@@ -50,7 +50,7 @@ Pathly | Free audit of your cart, checkout and forms:
 Cypress keeps a single `after:run` handler. If you already have one, use the collector directly:
 
 ```ts
-import { PathlyCollector, setupPathly } from "@pathlyhq/cypress/plugin";
+import { PathlyCollector, setupPathly } from "@pathly/cypress/plugin";
 
 setupNodeEvents(on, config) {
   const pathly = new PathlyCollector();
@@ -68,7 +68,7 @@ setupNodeEvents(on, config) {
 Describe the journey once, play it with `cy.pathlyRun`, and mark the test with `cy.pathlyJourney`:
 
 ```ts
-import { journey } from "@pathlyhq/cypress";
+import { journey } from "@pathly/cypress";
 
 const checkout = journey("Shop - reach checkout", { severity: "critical", intervalSec: 600 })
   .goto("https://shop.example.com/products/mug")
@@ -149,7 +149,7 @@ Full files in [`examples/`](examples).
 
 ## Related
 
-- [@pathlyhq/playwright](https://github.com/Pathlyhq/pathly-playwright), the same for Playwright, with a Docker image.
+- [@pathly/playwright](https://github.com/Pathlyhq/pathly-playwright), the same for Playwright, with a Docker image.
 - [Pathly TypeScript SDK](https://github.com/Pathlyhq/pathly-sdk-typescript) for the full API.
 - [pathlyhq.com](https://pathlyhq.com/en?utm_source=npm&utm_medium=cypress): monitoring of carts, payments and forms.
 

@@ -1,6 +1,6 @@
 /**
  * Browser side. Import it once in cypress/support/e2e.ts:
- *   import "@pathlyhq/cypress/support";
+ *   import "@pathly/cypress/support";
  * It adds cy.pathlyJourney(journey) and cy.pathlyRun(journey).
  */
 import { TASK_NAME } from "./constants.js";
